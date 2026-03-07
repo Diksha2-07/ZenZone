@@ -28,6 +28,7 @@ function App() {
         <Route path="/resource" element={<Resource />} />
         <Route path="/volunteer" element={<Volunteer />} />
         <Route path="/chatbot" element={<Chatbot />} />
+        <Route path="/auth" element={<Auth />} />
       
       </Routes>
     </BrowserRouter>

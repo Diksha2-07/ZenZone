@@ -27,6 +27,11 @@ function Home() {
     navigate("/test");
   };
 
+  const handleLogout = () => {
+  localStorage.removeItem("token");
+  navigate("/auth");
+};
+
   return (
     <>
       <style>{`
@@ -221,6 +226,7 @@ function Home() {
         <a onClick={() => navigate("/wellness")}>Wellness Tracking</a>
         <a onClick={() => navigate("/avatar")}>Virtual Avatar</a>
       </div>
+      <a onClick={handleLogout}>🚪 Logout</a>
       </div>
 
       <div className="hero">

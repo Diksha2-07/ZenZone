@@ -33,7 +33,7 @@ function Auth() {
     alert("Your OTP is: " + otp + " (Please enter this OTP to proceed)");
   };
 
-   /* ---------- SIGNUP SUBMIT ---------- */
+  /* ---------- SIGNUP SUBMIT ---------- */
   const handleSignup = async (e) => {
     e.preventDefault();
 
@@ -56,7 +56,7 @@ function Auth() {
           email: formData.email,
           password: formData.password,
           phone: formData.phone,
-          role: "user" // change to "doctor" if doctor signup
+          role: "user"
         }),
       });
 
@@ -64,7 +64,7 @@ function Auth() {
 
       if (res.ok) {
         alert(data.message);
-        navigate("/home"); // go to home after signup
+        navigate("/home");
       } else {
         alert(data.error || "Signup failed");
       }
@@ -106,24 +106,59 @@ function Auth() {
   return (
     <>
       <style>{`
+
         body {
           margin: 0;
           font-family: Arial, sans-serif;
-          background: linear-gradient(to right, #b2f7ef, #eff7f6);
           min-height: 100vh;
           display: flex;
           justify-content: center;
           align-items: center;
+          position: relative;
+          overflow: hidden;
+        }
+
+        /* Background slideshow */
+        body::before {
+          content: "";
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: -1;
+          background-size: cover;
+          background-position: center;
+          animation: zenBackground 20s infinite;
+          transition: background-image 2s ease-in-out;
+        }
+
+        @keyframes zenBackground {
+          0% {
+            background-image: url("https://images.unsplash.com/photo-1506126613408-eca07ce68773");
+          }
+          25% {
+            background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+          }
+          50% {
+            background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+          }
+          75% {
+            background-image: url("https://images.unsplash.com/photo-1490730141103-6cac27aaab94");
+          }
+          100% {
+            background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470");
+          }
         }
 
         .container {
-          background: white;
+          background: rgba(200, 188, 188, 0.9);
+          backdrop-filter: blur(6px);
           padding: 60px;
           width: 350px;
           border-radius: 60px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+          box-shadow: 0 4px 12px rgba(167, 156, 156, 0.1);
           text-align: center;
-
         }
 
         h2 {
@@ -138,12 +173,17 @@ function Auth() {
 
         input, select {
           width: 100%;
-          padding: 12px 2px;
+          padding: 15px 2px;
           margin: 8px 0;
-          border-radius: 6px;
+          border-radius: 15px;
           border: 1px solid #ccc;
+          background-color: #f9f9f9;
+          color: #333;
         }
 
+        input::placeholder {
+          padding: 0 10px;
+      }
         .btn {
           width: 80%;
           padding: 10px 1px;
@@ -183,6 +223,7 @@ function Auth() {
         .otp button:hover {
           background: #1f5e53;
         }
+
       `}</style>
 
       <div className="container">
@@ -193,9 +234,8 @@ function Auth() {
 
             <form onSubmit={handleSignup} autoComplete="off">
 
-                <input type="text" name="fakeuser" style={{ display: "none" }} />
-                <input type="password" name="fakepassword" style={{ display: "none" }} />
-
+              <input type="text" name="fakeuser" style={{ display: "none" }} />
+              <input type="password" name="fakepassword" style={{ display: "none" }} />
 
               <input name="name" placeholder="Full Name" required onChange={handleChange} />
               <input name="email" type="email" placeholder="Email" required onChange={handleChange} />
